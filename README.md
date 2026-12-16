@@ -73,7 +73,7 @@ Then open http://localhost:8787. The first run fills thirty days of history and 
 
 ## Deploying on Vercel
 
-Import the repository in Vercel and set the **Root Directory** to `web`. There is no build step. The rewrite in `web/vercel.json` points `/data` at this repository's `data` branch, and deployments from that branch are switched off so the half-hourly data commits never trigger a rebuild.
+Import the repository in Vercel and leave the settings as they are. `vercel.json` tells Vercel to serve the `web` folder with no build step, rewrites `/data` to this repository's `data` branch, and switches off deployments from that branch so the half-hourly data commits never trigger a rebuild. From the command line, `npx vercel --prod` in the repository root does the same.
 
 ## A few honest caveats
 

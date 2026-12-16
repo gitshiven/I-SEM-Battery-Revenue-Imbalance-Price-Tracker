@@ -1,0 +1,10 @@
+data/
+collector/
+tests/
+scripts/
+.claude/
+.github/
+__pycache__/
+*.pyc
+.env
+.env.*
