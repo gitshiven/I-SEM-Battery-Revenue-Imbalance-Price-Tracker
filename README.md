@@ -30,7 +30,7 @@ For each completed trading day (23:00 to 23:00 Irish time) and each market, an e
 
 All of it is free to read, with no keys needed. SEMO publishes imbalance prices about an hour behind real time, and the half-hourly auction files the day after delivery, so today's figures are marked as provisional until the day settles.
 
-## Where to put your Claude API key
+## Where to put your API key
 
 The morning note is the only part that needs a key, and it runs inside GitHub Actions, so the key lives there as a secret.
 
