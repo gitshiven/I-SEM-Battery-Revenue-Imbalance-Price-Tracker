@@ -2,8 +2,8 @@ name: Collect market data
 
 on:
   schedule:
-    # Every half hour, a few minutes past, so SEMO has published the last period.
-    - cron: "7,37 * * * *"
+    # Every half hour, at 9 and 39 minutes past, so SEMO has published the last period.
+    - cron: "9,39 * * * *"
   workflow_dispatch:
     inputs:
       backfill:
