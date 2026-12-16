@@ -559,6 +559,8 @@ function setupFlash() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden && !$("method-dialog").open) close();
   });
+  // The intro page links to /dashboard#flash to open Flash straight away.
+  if (location.hash === "#flash") open();
 }
 
 // ------------------------------------------------------------------ boot

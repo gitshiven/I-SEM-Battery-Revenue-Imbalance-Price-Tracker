@@ -21,6 +21,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         clean = path.split("?", 1)[0].split("#", 1)[0]
         if clean.startswith("/data/"):
             return str(DATA / clean[len("/data/"):])
+        # Match Vercel's cleanUrls, so /dashboard serves dashboard.html.
+        rel = clean.strip("/")
+        if rel and "." not in rel.rsplit("/", 1)[-1]:
+            page = (WEB / f"{rel}.html").resolve()
+            if page.is_file() and WEB.resolve() in page.parents:
+                return str(page)
         return super().translate_path(path)
 
     def do_GET(self):

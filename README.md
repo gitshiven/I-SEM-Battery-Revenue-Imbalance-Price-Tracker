@@ -44,7 +44,8 @@ Keeping the data on its own branch means the website never needs rebuilding when
 collector/          data fetchers, battery optimiser, morning note, main run
 api/                Flash's live read, a Vercel function
 tests/              unit tests for the optimiser, clock changes, the note and Flash
-web/                the dashboard: index.html, styles.css, app.js, charts.js, logos
+web/                the intro page (index.html, intro.css, intro.js) and the dashboard
+                    (dashboard.html, styles.css, app.js, charts.js), plus the logos
 scripts/            a small local web server for development
 .github/workflows/  the half-hourly collector and the tests
 ```
@@ -59,7 +60,7 @@ python -m collector.run --out data --backfill 30
 python scripts/dev_server.py
 ```
 
-Then open http://localhost:8787. The first run fills thirty days of history and takes a minute or so. To include the note locally, sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in your shell first. Flash's live read needs the Vercel runtime, so locally it politely declines; `npx vercel dev` runs the whole site with the function if you would like to try it. Run the tests with `python -m unittest discover -s tests -t .` and `npm test`.
+Then open http://localhost:8787 for the intro page, or http://localhost:8787/dashboard for the dashboard. The first run fills thirty days of history and takes a minute or so. To include the note locally, sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in your shell first. Flash's live read needs the Vercel runtime, so locally it politely declines; `npx vercel dev` runs the whole site with the function if you would like to try it. Run the tests with `python -m unittest discover -s tests -t .` and `npm test`.
 
 ## Deploying on Vercel
 
