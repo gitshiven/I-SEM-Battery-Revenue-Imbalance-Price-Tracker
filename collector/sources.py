@@ -227,7 +227,13 @@ def dam_hourly_reference(day: date) -> dict[str, float]:
     from midday, tomorrow. Keys are half-hour period starts (ISO, UTC).
     """
     name = f"DAM_60MinHarmonisedReferencePrice_{day.strftime('%Y%m%d')}.xml"
-    root = ET.fromstring(http_get_text(f"{SEMO_DOCS}/{name}"))
+    text = http_get_text(f"{SEMO_DOCS}/{name}")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as e:
+        # A file that is not out yet comes back as HTTP 200 with a short JSON
+        # body such as {"errorMessage":"","code":0}, not as a 404.
+        raise FetchError(f"{name} is not published yet: {text[:80]!r}") from e
 
     def local(el) -> str:
         return el.tag.rsplit("}", 1)[-1]

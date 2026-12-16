@@ -234,7 +234,8 @@ function renderPrices(day) {
   const best = (day.index && Object.entries(day.index).filter(([, v]) => v).sort((a, b) => b[1].revenue - a[1].revenue)[0]) || null;
   const key = best ? best[0] : null;
   if (key && day.schedule && day.schedule[key]) {
-    setText("sched-sub", `Following the ${MARKET[key].long.toLowerCase()}, ${day.index[key].cycles} cycles`);
+    const cycles = day.index[key].cycles;
+    setText("sched-sub", `Following the ${MARKET[key].long.toLowerCase()}, ${cycles} ${cycles === 1 ? "cycle" : "cycles"}`);
     scheduleChart($("sched-chart"), {
       values: day.schedule[key], labels, color: MARKET[key].color,
       ariaLabel: `Battery schedule in the ${MARKET[key].long}`,
