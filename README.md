@@ -31,27 +31,6 @@ For each completed trading day (23:00 to 23:00 Irish time) and each market, an e
 
 All of it is free to read, with no keys needed. SEMO publishes imbalance prices about an hour behind real time, and the half-hourly auction files the day after delivery, so today's figures are marked as provisional until the day settles.
 
-## Where to put your API key
-
-Flash needs the same API key in two places, because it writes in two places.
-
-**The morning note** is written by GitHub Actions, so the key lives there as a secret.
-
-1. Open the repository on GitHub and go to **Settings**, then **Secrets and variables**, then **Actions**.
-2. Choose **New repository secret**.
-3. Name it `ANTHROPIC_API_KEY` and paste your key as the value.
-4. Save. The next half-hourly run writes the note. To see it straight away, go to **Actions**, pick **Collect market data**, choose **Run workflow** and tick **Write a fresh morning note now**.
-
-**The live read** is written by a small Vercel function at `/api/flash`, so the key also lives in Vercel.
-
-1. Open the project in Vercel and go to **Settings**, then **Environment Variables**.
-2. Add `ANTHROPIC_API_KEY` with your key as the value, for the **Production** environment.
-3. Save, then redeploy (or run `npx vercel --prod`). Environment variables only reach new deployments.
-
-The key is never sent to the browser or stored in the data. Without it, everything else keeps working: the note waits, and Flash says it is resting.
-
-**Model and cost.** Both use `claude-opus-5-5` at low effort. A morning note costs about two cents, and a live read a little less. To keep a small budget safe, the live read is written at most once per data update (every half hour) and shared with everyone who taps in that time, and any request that tries to dodge that cache is turned away. Even so, a busy public page could ask for a fresh read every half hour, which comes to roughly 75 cents a day. For peace of mind, give the website its own key in a Console workspace with a monthly spend limit. To use a different model, set `CLAUDE_MODEL` (a GitHub repository **variable**) for the note or `FLASH_MODEL` (a Vercel environment variable) for the live read, for example `claude-haiku-5-5`, which costs a small fraction of that.
-
 ## How it fits together
 
 1. **GitHub Actions** runs the Python collector every 30 minutes.
