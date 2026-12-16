@@ -23,6 +23,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return str(DATA / clean[len("/data/"):])
         return super().translate_path(path)
 
+    def do_GET(self):
+        # Flash runs as a Vercel function. Locally, say so politely; use `npx vercel dev` to try it.
+        if self.path.split("?", 1)[0] == "/api/flash":
+            body = b'{"error":"local","message":"Flash lives on Vercel. Run npx vercel dev to try it locally."}'
+            self.send_response(501)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

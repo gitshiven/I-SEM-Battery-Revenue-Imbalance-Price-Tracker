@@ -60,10 +60,10 @@ class TimeTests(unittest.TestCase):
 
 class NoteTests(unittest.TestCase):
     def test_long_dashes_are_removed(self):
-        text = "Prices rose — slowly — through the evening, from 18:00–20:00."
+        text = "Prices rose \u2014 slowly \u2014 through the evening, from 18:00\u201320:00."
         clean = strip_long_dashes(text)
-        self.assertNotIn("—", clean)
-        self.assertNotIn("–", clean)
+        self.assertNotIn("\u2014", clean)
+        self.assertNotIn("\u2013", clean)
         self.assertIn("18:00 to 20:00", clean)
 
 

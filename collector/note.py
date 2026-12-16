@@ -48,8 +48,8 @@ so lightly once, in everyday words.
 
 
 def strip_long_dashes(text: str) -> str:
-    text = re.sub(r"(\d)\s*[‒–—―]\s*(\d)", r"\1 to \2", text)
-    text = re.sub(r"\s*[‒–—―]\s*", ", ", text)
+    text = re.sub(r"(\d)\s*[\u2012\u2013\u2014\u2015]\s*([€£$]?\d)", r"\1 to \2", text)
+    text = re.sub(r"\s*[\u2012\u2013\u2014\u2015]\s*", ", ", text)
     text = re.sub(r",\s*,", ",", text)
     text = re.sub(r",\s*\.", ".", text)
     return text.strip()

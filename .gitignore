@@ -9,3 +9,4 @@ venv/
 # Collected data lives on the separate "data" branch, not on main.
 /data/
 .claude/
+node_modules/
