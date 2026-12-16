@@ -4,7 +4,7 @@
 
 The all-island electricity market never really sleeps. Prices drift through the small hours, lift with the kettle at breakfast and climb again as the lights come on in the evening. This little project keeps watch over it, quietly, every half hour, and asks one simple question each day: if a battery had been sitting on the Irish grid, what could it have earned?
 
-It reads public data from SEMO and EirGrid, works out a daily battery revenue index for three markets, and shows it all on a calm, unfussy dashboard. Flash, the dashboard's assistant, writes a short morning note each day and gives a live read of the market whenever you ask. Flash runs on the Claude API.
+It reads public data from SEMO and EirGrid, works out a daily battery revenue index for three markets, and shows it all on a calm, unfussy dashboard. Flash, the dashboard's assistant, writes a short morning note each day and gives a live read of the market whenever you ask.
 
 ## What you will find on the dashboard
 
