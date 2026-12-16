@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.tmp
+.vercel
+.venv/
+venv/
+# Collected data lives on the separate "data" branch, not on main.
+/data/
+.claude/

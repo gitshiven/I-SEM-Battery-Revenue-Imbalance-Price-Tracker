@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" role="img" aria-label="I-SEM Battery Tracker">
+  <rect width="64" height="64" rx="16" fill="#5f7d63"/>
+  <rect x="11" y="19" width="37" height="26" rx="7" fill="none" stroke="#f6f3ea" stroke-width="3.5"/>
+  <rect x="50" y="27" width="4.5" height="10" rx="2" fill="#f6f3ea"/>
+  <path d="M17 36.5c3.2 0 3.9-9 7.2-9s3.9 9 7.2 9 3.9-9 7.2-9" fill="none" stroke="#f2c98a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="31" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1d211d" letter-spacing="-0.3">I-SEM Tracker</text>
+  <text x="80" y="52" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#6b7068">Battery revenue and imbalance prices</text>
+</svg>

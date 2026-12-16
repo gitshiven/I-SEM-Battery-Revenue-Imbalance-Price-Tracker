@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="I-SEM Battery Tracker">
+  <rect width="64" height="64" rx="16" fill="#5f7d63"/>
+  <rect x="11" y="19" width="37" height="26" rx="7" fill="none" stroke="#f6f3ea" stroke-width="3.5"/>
+  <rect x="50" y="27" width="4.5" height="10" rx="2" fill="#f6f3ea"/>
+  <path d="M17 36.5c3.2 0 3.9-9 7.2-9s3.9 9 7.2 9 3.9-9 7.2-9" fill="none" stroke="#f2c98a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
