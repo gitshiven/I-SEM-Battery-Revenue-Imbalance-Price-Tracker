@@ -63,9 +63,6 @@ python scripts/dev_server.py
 
 Then open http://localhost:8787 for the intro page, or http://localhost:8787/dashboard for the dashboard. The first run fills thirty days of history and takes a minute or so. To include the note locally, sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in your shell first. Flash's live read needs the Vercel runtime, so locally it politely declines; `npx vercel dev` runs the whole site with the function if you would like to try it. Run the tests with `python -m unittest discover -s tests -t .` and `npm test`.
 
-## Deploying on Vercel
-
-Import the repository in Vercel and leave the settings as they are. `vercel.json` tells Vercel to serve the `web` folder with no build step, rewrites `/data` to this repository's `data` branch, and switches off deployments from that branch so the half-hourly data commits never trigger a rebuild. From the command line, `npx vercel --prod` in the repository root does the same.
 
 ## A few honest caveats
 
