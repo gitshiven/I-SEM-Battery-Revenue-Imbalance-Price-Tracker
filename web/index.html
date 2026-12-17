@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#140904">
   <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/intro.css">
+  <link rel="stylesheet" href="/flash-buddy.css">
   <script>
     // Older links such as /#note belong to the dashboard now.
     document.documentElement.classList.add("js");
@@ -37,7 +38,8 @@
       <a href="/dashboard#note">Morning note</a>
       <a href="/dashboard#prices">Prices</a>
       <a href="/dashboard#index">Battery index</a>
-      <a href="/dashboard#flash">Ask Flash</a>
+      <a href="#meet" data-flash-open>Ask Flash</a>
+      <a href="#meet" data-flash-tour>Take the tour</a>
       <a href="https://github.com/gitshiven/I-SEM-Battery-Revenue-Imbalance-Price-Tracker" rel="noopener">Source on GitHub</a>
     </nav>
   </div>
@@ -248,14 +250,40 @@
     </div>
   </section>
 
-  <!-- Flash -->
-  <section class="flash reveal" aria-labelledby="flash-title">
-    <img src="/flash-mark.svg" alt="" width="56" height="56">
-    <div>
-      <h2 id="flash-title">Meet Flash</h2>
-      <p>Flash reads the market as it stands and puts it into a few calm lines. It lives in the corner of the dashboard, whenever you'd like a second pair of eyes.</p>
+  <!-- Meet Flash, the guide -->
+  <section class="meet reveal" id="meet" aria-labelledby="flash-title">
+    <div class="meet-stage">
+      <svg class="meet-doodles" viewBox="0 0 340 330" aria-hidden="true">
+        <g class="d-cloud">
+          <path d="M52 78c-13 1-20-12-10-21 1-15 21-18 28-7 8-9 26-3 24 10 11 2 12 17-1 18z"/>
+          <path d="M56 92l-4 10M70 92l-4 10M84 92l-4 10"/>
+        </g>
+        <g class="d-turbine">
+          <path d="M318 272V196"/>
+          <path d="M318 196l-20-12M318 196l21-9M318 196l-2 23"/>
+          <circle cx="318" cy="196" r="3.2"/>
+        </g>
+        <path class="d-star" d="M286 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path class="d-star small" d="M34 238l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path class="d-loop" d="M8 176c14-18 32 6 16 13s-7-25 12-21 14 12 24 4"/>
+        <path class="d-ground" d="M58 298c40-6 80-4 112-1s68 4 112-2"/>
+      </svg>
+      <button class="meet-flash" type="button" data-flash-stage aria-label="Say hello to Flash"></button>
     </div>
-    <a class="pill pill-gold" href="/dashboard#flash">Ask Flash</a>
+    <div class="meet-copy">
+      <p class="eyebrow">Your guide</p>
+      <h2 id="flash-title">Meet <span class="scribble">Flash<svg viewBox="0 0 120 14" aria-hidden="true" preserveAspectRatio="none"><path d="M3 9c14-6 24 4 38-1s24 4 38-1 24 4 38-2"/></svg></span></h2>
+      <p class="meet-sub">A small battery with a big interest in the grid. Flash reads the market as it stands, puts it into a few calm lines, and shows you round whenever you'd like.</p>
+      <div class="meet-bubble">
+        <div class="meet-line" id="meet-line" aria-live="polite"><p>Hello there.</p></div>
+      </div>
+      <div class="meet-actions">
+        <button class="pill pill-gold" type="button" data-flash-open>Say hello</button>
+        <button class="pill pill-ghost" type="button" data-flash-tour>Show me around</button>
+        <a class="meet-link" href="/dashboard">Open the dashboard <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="meet-note">Tap Flash for a reaction. The belly shows what a small battery would be doing right now, on today's day-ahead prices.</p>
+    </div>
   </section>
 </main>
 

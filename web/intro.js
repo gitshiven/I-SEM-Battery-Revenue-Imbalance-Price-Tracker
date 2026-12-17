@@ -1,5 +1,7 @@
 // The intro page. It reads the same data files as the dashboard, so the numbers always match.
 
+import { mountFlash } from "./flash-buddy.js";
+
 const DATA = "/data";
 const TZ = "Europe/Dublin";
 
@@ -40,6 +42,9 @@ function setupMenu() {
     else if (focusButton) btn.focus();
   };
   btn.addEventListener("click", () => setOpen(menu.hidden, false));
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setOpen(false, false);
+  });
   document.addEventListener("click", (e) => {
     if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false, false);
   });
@@ -343,6 +348,7 @@ function dataUnavailable() {
 async function boot() {
   setupMenu();
   setupReveal();
+  const flash = mountFlash({ page: "intro" });
   let latest;
   let index;
   try {
@@ -350,12 +356,14 @@ async function boot() {
   } catch (err) {
     console.warn(err);
     dataUnavailable();
+    flash.setContext({});
     return;
   }
   renderHero(latest);
   renderMeters(index, latest.trade_date);
   const day = await getJSON(`prices/${latest.trade_date}.json`).catch(() => null);
   renderCurve(day);
+  flash.setContext({ latest, index, day });
 }
 
 boot();

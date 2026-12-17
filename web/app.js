@@ -1,4 +1,5 @@
 import { lineChart, scheduleChart, sparkBars, gauge, renderTable, hideTooltip } from "./charts.js";
+import { mountFlash } from "./flash-buddy.js";
 
 // Data is served from the repository's "data" branch through a Vercel rewrite.
 const DATA = "/data";
@@ -462,108 +463,6 @@ function fillDaySelect() {
   select.value = keep;
 }
 
-// ------------------------------------------------------------------ Flash
-
-// Flash gives a live read of the market from /api/flash, a small Vercel
-// function that asks the Claude API. Answers are shared for a while, so
-// tapping again within a few minutes reuses the last one.
-const flash = { last: null, fetchedAt: 0, busy: false };
-const FLASH_REUSE_MS = 5 * 60 * 1000;
-
-function flashShow(data) {
-  const body = $("flash-body");
-  body.replaceChildren();
-  for (const para of data.text.split(/\n\s*\n/)) {
-    const p = document.createElement("p");
-    p.textContent = para.trim();
-    body.appendChild(p);
-  }
-  const written = data.written_at ? `, written at ${t(data.written_at)}` : "";
-  setText("flash-meta", `From the ${t(data.as_of)} data${written}`);
-}
-
-function flashThinking() {
-  const body = $("flash-body");
-  body.replaceChildren();
-  const row = document.createElement("div");
-  row.className = "flash-thinking";
-  const img = new Image(28, 28);
-  img.src = "/flash-mark.svg";
-  img.alt = "";
-  row.append(img, document.createTextNode("Flash is reading the market…"));
-  body.appendChild(row);
-  setText("flash-meta", "");
-}
-
-function flashError(code, message) {
-  const body = $("flash-body");
-  body.replaceChildren();
-  const p = document.createElement("p");
-  p.className = "flash-error";
-  p.textContent = code === "not-configured"
-    ? "Flash is resting until its API key is set up. The morning note still arrives each day."
-    : message || "Flash couldn't finish a read just now. Try again in a minute.";
-  body.appendChild(p);
-  setText("flash-meta", "");
-}
-
-async function askFlash(force = false) {
-  if (flash.busy) return;
-  if (!force && flash.last && Date.now() - flash.fetchedAt < FLASH_REUSE_MS) {
-    flashShow(flash.last);
-    return;
-  }
-  flash.busy = true;
-  $("flash-again").disabled = true;
-  flashThinking();
-  try {
-    const res = await fetch("/api/flash", { headers: { Accept: "application/json" } });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.text) {
-      flash.last = data;
-      flash.fetchedAt = Date.now();
-      flashShow(data);
-    } else {
-      flashError(data.error, data.message);
-    }
-  } catch (e) {
-    flashError("offline", "Flash couldn't be reached. Check your connection and try again.");
-  } finally {
-    flash.busy = false;
-    $("flash-again").disabled = false;
-  }
-}
-
-function setupFlash() {
-  const panel = $("flash-panel");
-  const fab = $("flash-fab");
-  const open = () => {
-    panel.hidden = false;
-    fab.setAttribute("aria-expanded", "true");
-    $("flash-close").focus();
-    askFlash();
-  };
-  const close = () => {
-    panel.hidden = true;
-    fab.setAttribute("aria-expanded", "false");
-    fab.focus();
-  };
-  for (const btn of document.querySelectorAll("[data-flash-open]")) {
-    btn.addEventListener("click", () => {
-      if (panel.hidden) open();
-      else if (btn === fab) close();
-      else askFlash();
-    });
-  }
-  $("flash-close").addEventListener("click", close);
-  $("flash-again").addEventListener("click", () => askFlash(true));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !panel.hidden && !$("method-dialog").open) close();
-  });
-  // The intro page links to /dashboard#flash to open Flash straight away.
-  if (location.hash === "#flash") open();
-}
-
 // ------------------------------------------------------------------ boot
 
 async function refresh(first = false) {
@@ -583,13 +482,15 @@ async function refresh(first = false) {
   renderNote(note);
   fillDaySelect();
   if (first || state.selected === "today") await renderDay();
+  flash.setContext({ latest, index, day: today });
 }
 
 setupControls();
-setupFlash();
+const flash = mountFlash({ page: "dashboard" });
 refresh(true).catch((e) => {
   setText("subline", "The data is taking its time to arrive. Try again in a few minutes.");
   setText("updated", "Offline");
+  flash.setContext({});
   console.error(e);
 });
 setInterval(() => refresh().catch(() => {}), 5 * 60 * 1000);

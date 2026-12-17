@@ -7,6 +7,7 @@
   <meta name="description" content="A quiet daily look at Ireland's electricity market: live imbalance prices, day-ahead prices and what a grid battery could earn.">
   <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/flash-buddy.css">
   <script>
     // Apply a saved theme before first paint so the page never flashes.
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -99,7 +100,7 @@
             <h2>The morning note</h2>
             <p class="muted" id="note-meta">From Flash, on yesterday's numbers</p>
           </div>
-          <button class="flash-chip" type="button" data-flash-open aria-controls="flash-panel">
+          <button class="flash-chip" type="button" data-flash-live>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5 13.5h5.5L9 21.5l9-11.5h-5.5z"/></svg>
             Live read
           </button>
@@ -197,28 +198,7 @@
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
 
-<!-- Flash, the assistant: a live read of the market on request -->
-<button class="flash-fab" id="flash-fab" type="button" data-flash-open aria-controls="flash-panel" aria-expanded="false">
-  <img src="/flash-mark.svg" alt="" width="36" height="36">
-  <span>Ask Flash</span>
-</button>
-<section class="flash-panel" id="flash-panel" role="dialog" aria-modal="false" aria-labelledby="flash-title" hidden>
-  <header class="flash-head">
-    <img src="/flash-mark.svg" alt="" width="40" height="40">
-    <div>
-      <h2 id="flash-title">Flash</h2>
-      <p class="muted">A live read of the market</p>
-    </div>
-    <button class="flash-close" type="button" id="flash-close" aria-label="Close Flash">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </header>
-  <div class="flash-body" id="flash-body" aria-live="polite"></div>
-  <footer class="flash-foot">
-    <span class="muted" id="flash-meta"></span>
-    <button class="ghost" type="button" id="flash-again">Refresh</button>
-  </footer>
-</section>
+<!-- Flash, the guide, is added to the corner by flash-buddy.js -->
 
 <dialog id="method-dialog" aria-labelledby="method-title">
   <form method="dialog" class="dialog-inner">
