@@ -15,168 +15,56 @@
 
 /* ------------------------------------------------------------------ the character */
 
-.fb-char {
-  --fb-body: #fff2d9;
-  --fb-cap: #f39a2f;
-  --fb-spark: #ffc84a;
-  --fb-shoe: #d9732c;
-  --fb-scarf: #8fae8c;
-  --fb-scarf-2: #5f7d63;
-  --fb-cheek: #ff8a6a;
-  --fb-window: #3b2414;
-  --fb-bar: #ffb547;
-  --fb-bar-charge: #9ad67f;
-  --fb-mouth: #8c2f1d;
-  --lx: 0;
-  --ly: 0;
-  --point: 0deg;
-  display: block;
-  position: relative;
+/* Flash is the supplied image, used as it is. Only the picture moves. */
+.fb-char { display: block; position: relative; }
+.fb-move { display: block; transform-origin: 50% 100%; animation: fb-float 3.6s ease-in-out infinite; }
+.fb-full, .fb-head { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.fb-full { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
+
+/* the corner badge: head and shoulders in a cream disc */
+.fb-char:not(.fb-char--big) .fb-full { display: none; }
+.fb-badge {
+  position: relative; display: block; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #fff6e3, #ffe1ac);
+  border: 3px solid var(--fb-ink);
+  box-shadow: 0 0 0 3px #fff8ec, 4px 6px 0 3px rgba(42, 21, 8, 0.55);
 }
-.fb-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.fb-svg * { transform-box: view-box; }
+.fb-head { border-radius: 50%; }
+/* what a small battery would be doing right now, on today's day-ahead prices */
+.fb-charge-dot {
+  position: absolute; right: 2%; bottom: 4%; width: 22%; aspect-ratio: 1; border-radius: 50%;
+  background: #b9a999; border: 2.5px solid var(--fb-ink); box-shadow: 0 0 0 2px #fff8ec;
+}
+.fb-char[data-charge="charging"] .fb-charge-dot { background: #9ad67f; animation: fb-pulse 1.8s ease-in-out infinite; }
+.fb-char[data-charge="selling"] .fb-charge-dot { background: var(--fb-amber); animation: fb-pulse 1.8s ease-in-out infinite; }
 
-.fb-shadow { fill: rgba(20, 8, 2, 0.2); transform-origin: 100px 209px; animation: fb-shadow 3.4s ease-in-out infinite; }
-.fb-body { fill: var(--fb-body); stroke: var(--fb-ink); stroke-width: 4.5; stroke-linejoin: round; }
-.fb-cap { fill: var(--fb-cap); stroke: var(--fb-ink); stroke-width: 4; }
-.fb-spark { fill: var(--fb-spark); stroke: var(--fb-ink); stroke-width: 3.4; stroke-linejoin: round; }
-.fb-limb { fill: none; stroke: var(--fb-ink); stroke-width: 5; stroke-linecap: round; }
-.fb-hand { fill: var(--fb-body); stroke: var(--fb-ink); stroke-width: 4; }
-.fb-shoe { fill: var(--fb-shoe); stroke: var(--fb-ink); stroke-width: 4; stroke-linejoin: round; }
-.fb-shine { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; opacity: 0.85; }
-.fb-shine-dot { fill: #fff; opacity: 0.85; }
-.fb-cheek { fill: var(--fb-cheek); opacity: 0.55; }
-.fb-pupil { fill: var(--fb-ink); }
-.fb-glint { fill: #fff; }
-.fb-brow, .fb-alt, .fb-mouth { fill: none; stroke: var(--fb-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.fb-m-open, .fb-m-o { fill: var(--fb-mouth); stroke-width: 3.6; }
-.fb-window { fill: var(--fb-window); stroke: var(--fb-ink); stroke-width: 3.5; }
-.fb-bar { fill: var(--fb-bar); opacity: 0.22; }
-.fb-scarf-band { fill: var(--fb-scarf); stroke: var(--fb-ink); stroke-width: 3.6; stroke-linejoin: round; }
-.fb-knit { fill: none; stroke: var(--fb-scarf-2); stroke-width: 2.2; stroke-linecap: round; }
-.fb-mug-cup { fill: #fff; stroke: var(--fb-ink); stroke-width: 3.6; stroke-linejoin: round; }
-.fb-mug-handle { fill: none; stroke: var(--fb-ink); stroke-width: 3.6; stroke-linecap: round; }
-.fb-mug-band { fill: none; stroke: var(--fb-cheek); stroke-width: 3; stroke-linecap: round; }
-.fb-steam { fill: none; stroke: var(--fb-ink); stroke-width: 2.4; stroke-linecap: round; opacity: 0.45; }
-.fb-sparks path { fill: #ffd25e; stroke: var(--fb-ink); stroke-width: 2.4; stroke-linejoin: round; }
-.fb-think circle { fill: #fff; stroke: var(--fb-ink); stroke-width: 3; }
-.fb-zzz path { fill: none; stroke: var(--fb-ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.fb-sweat { fill: #a9dcf5; stroke: var(--fb-ink); stroke-width: 2.6; }
-.fb-heart { fill: #ff7a6b; stroke: var(--fb-ink); stroke-width: 3; stroke-linejoin: round; }
+/* thinking dots, shown while a live read loads */
+.fb-thinking { position: absolute; top: -6px; right: -14px; display: none; gap: 4px; padding: 5px 7px; border-radius: 999px; background: #fff; border: 2px solid var(--fb-ink); }
+.fb-thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--fb-ink); animation: fb-dot 1s ease-in-out infinite; }
+.fb-thinking i:nth-child(2) { animation-delay: 0.15s; }
+.fb-thinking i:nth-child(3) { animation-delay: 0.3s; }
+.fb-char[data-pose="think"] .fb-thinking { display: inline-flex; }
 
-/* what is shown by default */
-.fb-mouth, .fb-alt, .fb-mug, .fb-sparks, .fb-think, .fb-zzz, .fb-sweat, .fb-heart { display: none; }
-.fb-char .fb-m-smile { display: inline; }
-.fb-char--big .fb-mug { display: inline; }
-.fb-brow { opacity: 0; transition: opacity 0.2s, transform 0.25s; }
+/* moods and poses, all of the whole picture */
+.fb-char[data-pose="think"] .fb-move { animation: none; transform: rotate(-6deg); transition: transform 0.3s; }
+.fb-char:is([data-pose="happy"], [data-pose="wave"]) .fb-move { animation: fb-hop 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) 2; }
+.fb-char[data-pose="tickle"] .fb-move { animation: fb-giggle 0.18s ease-in-out 8; }
+.fb-char[data-pose="surprised"] .fb-move { animation: fb-jolt 0.4s ease-out; }
+.fb-char[data-pose="oops"] .fb-move { animation: fb-giggle 0.25s ease-in-out 3; }
+.fb-char:is([data-pose="sleep"], [data-mood="stale"]) .fb-move { opacity: 0.72; filter: saturate(0.6); transition: opacity 0.6s, filter 0.6s; }
+.fb-char[data-pose="sleep"] .fb-move { animation-duration: 6s; }
 
-/* gentle life: breathing, a swaying spark, a fluttering scarf */
-.fb-bob { transform-origin: 100px 206px; animation: fb-breathe 3.4s ease-in-out infinite; }
-.fb-tuft { transform-origin: 100px 51px; animation: fb-sway 2.8s ease-in-out infinite; transition: transform 0.6s; }
-.fb-scarf-tail { transform-origin: 124px 134px; animation: fb-flutter 2.2s ease-in-out infinite; }
-.fb-steam { animation: fb-steam 2.6s ease-in-out infinite; }
-.fb-steam.s2 { animation-delay: 1.1s; }
-
-/* eyes follow the pointer, and blink */
-.fb-eyes { transform: translate(calc(var(--lx) * 1px), calc(var(--ly) * 1px)); transition: transform 0.18s ease-out; }
-.fb-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.09s; }
-.fb-char.is-blink .fb-eye { transform: scaleY(0.1); }
-
-/* arms */
-.fb-arm { transition: transform 0.45s var(--fb-ease); }
-.fb-arm-l { transform-origin: 55px 139px; }
-.fb-arm-r { transform-origin: 145px 139px; }
-.fb-char[data-point="l"] .fb-arm-l { transform: rotate(var(--point)); }
-.fb-char[data-point="r"] .fb-arm-r { transform: rotate(var(--point)); }
-.fb-char[data-point="r"] .fb-mug { display: none; }
-
-/* belly window: what the model battery would be doing right now */
-.fb-char[data-charge="resting"] .b1, .fb-char[data-charge="resting"] .b2 { opacity: 0.95; }
-.fb-char[data-charge="charging"] .fb-bar { fill: var(--fb-bar-charge); }
-.fb-char[data-charge="charging"] .b1 { animation: fb-c1 2.4s ease-in-out infinite; }
-.fb-char[data-charge="charging"] .b2 { animation: fb-c2 2.4s ease-in-out infinite; }
-.fb-char[data-charge="charging"] .b3 { animation: fb-c3 2.4s ease-in-out infinite; }
-.fb-char[data-charge="selling"] .b1 { animation: fb-c3 2.4s ease-in-out infinite reverse; }
-.fb-char[data-charge="selling"] .b2 { animation: fb-c2 2.4s ease-in-out infinite reverse; }
-.fb-char[data-charge="selling"] .b3 { animation: fb-c1 2.4s ease-in-out infinite reverse; }
-
-/* moods */
-.fb-char:is([data-mood="buzzing"], [data-mood="negative"]) .fb-sparks { display: inline; }
-.fb-char[data-mood="stale"] .fb-tuft { animation: none; transform: rotate(18deg); }
-
-/* poses */
-.fb-char:is([data-pose="wave"], [data-pose="happy"], [data-pose="tickle"], [data-pose="talk"], [data-pose="think"], [data-pose="sleep"], [data-pose="oops"], [data-pose="surprised"]) .fb-m-smile { display: none; }
-.fb-char:is([data-pose="wave"], [data-pose="happy"], [data-pose="tickle"], [data-pose="talk"]) .fb-m-open { display: inline; }
-.fb-char:is([data-pose="think"], [data-pose="sleep"], [data-pose="surprised"]) .fb-m-o { display: inline; }
-.fb-char[data-pose="oops"] .fb-m-wobble { display: inline; }
-
-.fb-char[data-pose="talk"] .fb-m-open { transform-box: fill-box; transform-origin: center top; animation: fb-talk 0.2s ease-in-out infinite alternate; }
-
-.fb-char[data-pose="wave"] .fb-arm-l { animation: fb-wave 0.9s ease-in-out infinite; }
-
-.fb-char:is([data-pose="happy"], [data-pose="tickle"], [data-pose="sleep"]) .fb-eyes { display: none; }
-.fb-char:is([data-pose="happy"], [data-pose="tickle"]) .fb-eye-happy { display: inline; }
-.fb-char[data-pose="happy"] .fb-bob { animation: fb-hop 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) 2; }
-.fb-char[data-pose="happy"] .fb-arm-l { transform: rotate(78deg); }
-.fb-char:not(.fb-char--big)[data-pose="happy"] .fb-arm-r { transform: rotate(-78deg); }
-.fb-char[data-pose="happy"] .fb-sparks { display: inline; }
-
-.fb-char[data-pose="tickle"] .fb-bob { animation: fb-giggle 0.18s ease-in-out 8; }
-.fb-char[data-pose="tickle"] .fb-heart { display: inline; transform-box: fill-box; transform-origin: center; animation: fb-float 1.4s ease-out forwards; }
-
-.fb-char[data-pose="think"] .fb-eyes { transform: translate(3px, -4px); }
-.fb-char[data-pose="think"] .fb-brow-r { opacity: 1; transform: translateY(-3px); }
-.fb-char[data-pose="think"] .fb-think { display: inline; }
-.fb-char[data-pose="think"] .fb-think circle { animation: fb-dot 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.fb-char[data-pose="think"] .fb-think circle:nth-child(2) { animation-delay: 0.2s; }
-.fb-char[data-pose="think"] .fb-think circle:nth-child(3) { animation-delay: 0.4s; }
-.fb-char[data-pose="think"] .fb-bar { fill: var(--fb-bar); animation: fb-scan 0.9s ease-in-out infinite; }
-.fb-char[data-pose="think"] .b2 { animation-delay: 0.15s; }
-.fb-char[data-pose="think"] .b3 { animation-delay: 0.3s; }
-.fb-char[data-pose="think"] .fb-arm-r { transform: rotate(-112deg); }
-.fb-char[data-pose="think"] .fb-mug { display: none; }
-
-.fb-char[data-pose="sleep"] .fb-eye-shut, .fb-char[data-pose="sleep"] .fb-zzz { display: inline; }
-.fb-char[data-pose="sleep"] .fb-m-o { transform-box: fill-box; transform-origin: center; transform: scale(0.6); }
-.fb-char[data-pose="sleep"] .fb-bob { animation-duration: 5.2s; }
-.fb-char[data-pose="sleep"] .fb-tuft { animation: none; transform: rotate(30deg); }
-.fb-char[data-pose="sleep"] .fb-zzz path { animation: fb-zzz 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.fb-char[data-pose="sleep"] .fb-zzz .z2 { animation-delay: 1s; }
-.fb-char[data-pose="sleep"] .fb-zzz .z3 { animation-delay: 2s; }
-
-.fb-char[data-pose="oops"] .fb-brow { opacity: 1; }
-.fb-char[data-pose="oops"] .fb-brow-l { transform: rotate(-14deg) translateY(1px); transform-origin: 82px 85px; }
-.fb-char[data-pose="oops"] .fb-brow-r { transform: rotate(14deg) translateY(1px); transform-origin: 118px 85px; }
-.fb-char[data-pose="oops"] .fb-sweat { display: inline; transform-box: fill-box; animation: fb-drip 1.4s ease-in infinite; }
-
-.fb-char[data-pose="surprised"] .fb-brow { opacity: 1; transform: translateY(-5px); }
-.fb-char[data-pose="surprised"] .fb-eye { transform: scale(1.15); }
-.fb-char[data-pose="surprised"] .fb-sparks { display: inline; }
-.fb-char[data-pose="surprised"] .fb-bob { animation: fb-jolt 0.4s ease-out; }
-
-@keyframes fb-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.012, 0.99); } }
-@keyframes fb-shadow { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.94); } }
-@keyframes fb-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
-@keyframes fb-flutter { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
-@keyframes fb-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(-8px); } }
-@keyframes fb-wave { 0%, 100% { transform: rotate(98deg); } 50% { transform: rotate(132deg); } }
-@keyframes fb-talk { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@keyframes fb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes fb-hop {
   0%, 100% { transform: translateY(0) scale(1, 1); }
   18% { transform: translateY(2px) scale(1.04, 0.95); }
-  50% { transform: translateY(-14px) scale(0.97, 1.03); }
-  80% { transform: translateY(1px) scale(1.03, 0.97); }
+  50% { transform: translateY(-14px) scale(0.98, 1.02); }
+  80% { transform: translateY(1px) scale(1.02, 0.98); }
 }
 @keyframes fb-giggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
-@keyframes fb-float { 0% { transform: translateY(8px) scale(0.4); opacity: 0; } 30% { transform: translateY(0) scale(1.1); opacity: 1; } 100% { transform: translateY(-26px) scale(1); opacity: 0; } }
-@keyframes fb-dot { 0%, 100% { transform: scale(0.75); } 50% { transform: scale(1.1); } }
-@keyframes fb-scan { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-@keyframes fb-zzz { 0% { opacity: 0; transform: translate(-4px, 6px) scale(0.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -10px) scale(1.1); } }
-@keyframes fb-drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
 @keyframes fb-jolt { 0% { transform: translateY(0); } 30% { transform: translateY(-8px) scale(1.03); } 100% { transform: translateY(0); } }
-@keyframes fb-c1 { 0%, 8% { opacity: 0.22; } 18%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
-@keyframes fb-c2 { 0%, 34% { opacity: 0.22; } 44%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
-@keyframes fb-c3 { 0%, 60% { opacity: 0.22; } 70%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
+@keyframes fb-dot { 0%, 100% { transform: scale(0.75); } 50% { transform: scale(1.1); } }
+@keyframes fb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 
 /* ------------------------------------------------------------------ the dock in the corner */
 
@@ -194,16 +82,21 @@
 .fb-dock.is-hiding > * { pointer-events: none; }
 
 .fb-buddy {
-  position: relative; width: 92px; padding: 0; margin: 0;
+  position: relative; width: 74px; padding: 0; margin: 0;
   border: 0; background: none; cursor: pointer; color: inherit;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.25s var(--fb-ease);
 }
 .fb-buddy:hover { transform: translateY(-3px) rotate(-2deg); }
 .fb-buddy:active { transform: translateY(1px) scale(0.97); }
-.fb-buddy:focus-visible { outline: 3px solid var(--fb-amber); outline-offset: 2px; border-radius: 28px; }
+.fb-buddy:focus-visible { outline: 3px solid var(--fb-amber); outline-offset: 4px; border-radius: 50%; }
+
+/* on a tour, the whole figure stands beside the bubble */
+.fb-dock.is-touring .fb-buddy { width: 120px; }
+.fb-dock.is-touring .fb-badge { display: none; }
+.fb-dock.is-touring .fb-char .fb-full { display: block; }
 .fb-hint {
-  position: absolute; right: calc(100% + 4px); bottom: 38px;
+  position: absolute; right: calc(100% + 8px); bottom: 24px;
   white-space: nowrap; padding: 6px 12px; border-radius: 999px;
   background: var(--fb-paper); color: var(--fb-ink);
   border: 2px solid var(--fb-ink); box-shadow: 3px 3px 0 var(--fb-ink);
@@ -238,7 +131,7 @@
 .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .fb-actions:empty { display: none; }
 .fb-bubble.is-tour .fb-actions { justify-content: flex-end; }
-.fb-tail { position: absolute; right: 44px; bottom: -21px; width: 32px; height: 24px; overflow: visible; }
+.fb-tail { position: absolute; right: 34px; bottom: -21px; width: 32px; height: 24px; overflow: visible; }
 .fb-tail .fill { fill: var(--fb-paper); }
 .fb-tail .line { fill: none; stroke: var(--fb-ink); stroke-width: 2.5; stroke-linejoin: round; }
 .fb-dock[data-side="left"] .fb-tail { right: auto; left: 44px; transform: scaleX(-1); }
@@ -288,6 +181,7 @@
     var(--fb-paper);
 }
 .fb-card-head > div { flex: 1; min-width: 0; }
+.fb-card-face { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 2.5px solid var(--fb-ink); background: radial-gradient(circle at 50% 38%, #fff6e3, #ffe1ac); }
 .fb-card-head h2 { position: relative; margin: 0; font-size: 18px; font-weight: 760; letter-spacing: -0.01em; color: var(--fb-ink); display: inline-block; }
 .fb-squiggle { position: absolute; left: -2px; bottom: -7px; width: 60px; height: 10px; overflow: visible; }
 .fb-squiggle path { fill: none; stroke: var(--fb-amber); stroke-width: 3; stroke-linecap: round; }
@@ -340,7 +234,7 @@
 @media (max-width: 640px) {
   .fb-dock { right: 10px; bottom: 10px; }
   .fb-dock[data-side="left"] { left: 10px; }
-  .fb-buddy { width: 70px; }
+  .fb-buddy { width: 62px; }
   .fb-hint { display: none; }
   .fb-card {
     position: fixed; left: 10px; right: 10px; bottom: 96px;
@@ -352,11 +246,12 @@
   .fb-dock.is-touring { left: 10px; right: 10px; align-items: stretch; }
   .fb-dock.is-touring .fb-bubble { width: auto; margin: 0; padding-top: 18px; }
   .fb-dock.is-touring .fb-tail { display: none; }
-  .fb-dock.is-touring .fb-buddy { position: absolute; width: 64px; left: 12px; top: -66px; }
-  .fb-dock.is-touring .fb-count { padding-left: 64px; }
+  .fb-dock.is-touring .fb-buddy { position: absolute; width: 58px; left: 14px; top: -50px; }
+  .fb-dock.is-touring .fb-badge { display: block; }
+  .fb-dock.is-touring .fb-char .fb-full { display: none; }
+  .fb-dock.is-touring .fb-count { padding-left: 62px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fb-char *, .fb-dock, .fb-dock *, .fb-tour * { animation: none !important; transition: none !important; }
-  .fb-char[data-pose="sleep"] .fb-zzz path { opacity: 1; }
 }

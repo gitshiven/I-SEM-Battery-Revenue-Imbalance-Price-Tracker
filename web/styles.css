@@ -190,7 +190,7 @@ p { margin: 0; }
 /* ------------------------------------------------------------ note + method */
 
 .note-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
-.note-avatar { border-radius: 50%; }
+.note-avatar { border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff6e3, #ffe1ac); box-shadow: 0 0 0 2px var(--line); }
 .note-body { display: grid; gap: 12px; font-size: 15px; line-height: 1.7; color: var(--text-1); max-width: 78ch; }
 .note-body p { text-wrap: pretty; }
 

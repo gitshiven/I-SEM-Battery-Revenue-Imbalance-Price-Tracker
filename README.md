@@ -10,7 +10,7 @@ It reads public data from SEMO and EirGrid, works out a daily battery revenue in
 
 - **Right now.** The last settled imbalance price, this half-hour's day-ahead price, tomorrow's day-ahead prices once the auction lands around midday, and how much of demand the wind is carrying.
 - **The morning note.** A few unhurried lines from Flash about the last complete trading day.
-- **Flash, the guide.** A small doodle battery in the corner of both pages. It says hello, remembers the last price you saw (in your browser only), answers a few questions from the data already on the page, and walks you round with a short tour. Its belly shows what the model battery would be doing right now.
+- **Flash, the guide.** Flash sits in the corner of both pages. It says hello, remembers the last price you saw (in your browser only), answers a few questions from the data already on the page, and walks you round with a short tour. A small dot on its badge shows what the model battery would be doing right now.
 - **Live read.** Ask Flash, or tap **Live read** on the note, for a short read of the market as it stands right now. This is the only part that calls the Claude API.
 - **Prices through the day.** Day-ahead, intraday and imbalance prices for any day you choose, with the battery's charge and sell schedule underneath.
 - **Battery earnings.** What a 1 MW, 2 MWh battery could have made in each market that day.

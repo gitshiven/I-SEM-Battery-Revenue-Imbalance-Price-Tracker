@@ -1,8 +1,6 @@
 // Flash, the guide who lives in the corner of both pages.
 //
-// Flash is an original doodle character: a small battery with a spark for
-// hair, a sage scarf and a window on its belly that shows what the model
-// battery would be doing right now. It says hello, remembers the last price
+// Flash says hello, remembers the last price
 // you saw (in this browser only), answers a few questions from the data the
 // page already holds, and walks you round the page. Only "Give me a live
 // read" calls the Claude API, through /api/flash, which shares each answer
@@ -30,99 +28,21 @@ const X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11
 
 // ------------------------------------------------------------------ the character
 
-const FIGURE = `
-<svg class="fb-svg" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
-  <ellipse class="fb-shadow" cx="100" cy="209" rx="40" ry="6"/>
-  <g class="fb-figure" filter="url(#fb-ink)">
-    <g class="fb-bob">
-      <g class="fb-legs">
-        <path class="fb-limb" d="M87 175c0 9.5-.8 16-2.2 22"/>
-        <path class="fb-limb" d="M113 175c0 9.5.8 16 2.2 22"/>
-        <path class="fb-shoe" d="M71 203c-.6-6.6 7-9.6 14-8.6 6 .8 8.6 6.4 5 9.4-4.6 3.6-18.4 4.4-19-.8z"/>
-        <path class="fb-shoe" d="M129 203c.6-6.6-7-9.6-14-8.6-6 .8-8.6 6.4-5 9.4 4.6 3.6 18.4 4.4 19-.8z"/>
-      </g>
-      <g class="fb-arm fb-arm-l">
-        <path class="fb-limb" d="M55 139c-8 5-13.5 11-17 19"/>
-        <circle class="fb-hand" cx="36.5" cy="161.5" r="6.8"/>
-      </g>
-      <g class="fb-arm fb-arm-r">
-        <path class="fb-limb" d="M145 139c8 5 13.5 11 17 19"/>
-        <g class="fb-mug">
-          <path class="fb-steam s1" d="M163 142c-3.5-4 3.5-6.5 0-11"/>
-          <path class="fb-steam s2" d="M172 143c-3.5-4 3.5-6.5 0-11"/>
-          <path class="fb-mug-handle" d="M177 154.5c5.8-1.2 8.6 2.6 7 6.8-1.3 3.3-4.8 4.2-7.8 3.6"/>
-          <path class="fb-mug-cup" d="M156.5 149.5h21.5l-2 19c-.3 2.6-2.4 4.5-5 4.5h-7.6c-2.6 0-4.7-1.9-5-4.5z"/>
-          <path class="fb-mug-band" d="M158 158h18.6"/>
-        </g>
-        <circle class="fb-hand" cx="163.5" cy="161.5" r="6.8"/>
-      </g>
-      <g class="fb-tuft"><path class="fb-spark" d="M97.5 50.5 103 37.5l-7 1.5 9.5-18-1.5 12.5 7.5-1.5-9 18.5z"/></g>
-      <rect class="fb-cap" x="84" y="47" width="32" height="17" rx="6"/>
-      <path class="fb-body" d="M84 61C61 61 50.5 73 50.5 97L51 147c0 22 13 33 35.5 33l27.5.5c23 0 35.5-12.5 35.5-34.5L149 97.5C149 73 138 61.5 115.5 61z"/>
-      <path class="fb-shine" d="M62.5 97c-.4-11 4.6-19.4 14.5-22.4"/>
-      <circle class="fb-shine-dot" cx="62" cy="106" r="2.3"/>
-      <g class="fb-face">
-        <ellipse class="fb-cheek" cx="70.5" cy="113" rx="7.5" ry="4.6"/>
-        <ellipse class="fb-cheek" cx="129.5" cy="113" rx="7.5" ry="4.6"/>
-        <path class="fb-brow fb-brow-l" d="M76 85.5c3.5-2.5 8.5-3 12.5-1.5"/>
-        <path class="fb-brow fb-brow-r" d="M111.5 84c4-1.5 9-1 12.5 1.5"/>
-        <g class="fb-eyes">
-          <g class="fb-eye"><ellipse class="fb-pupil" cx="84" cy="100" rx="7" ry="8.6"/><circle class="fb-glint" cx="86.6" cy="96.4" r="2.5"/></g>
-          <g class="fb-eye"><ellipse class="fb-pupil" cx="116" cy="100" rx="7" ry="8.6"/><circle class="fb-glint" cx="118.6" cy="96.4" r="2.5"/></g>
-        </g>
-        <path class="fb-alt fb-eye-happy" d="M77 103.5c2.5-8 11.5-8 14 0M109 103.5c2.5-8 11.5-8 14 0"/>
-        <path class="fb-alt fb-eye-shut" d="M77 100c3 4.6 11 4.6 14 0M109 100c3 4.6 11 4.6 14 0"/>
-        <path class="fb-mouth fb-m-smile" d="M92.5 115c3 5.6 12 5.6 15 0"/>
-        <path class="fb-mouth fb-m-open" d="M91.5 113.5c.6 11 16.4 11 17 0z"/>
-        <ellipse class="fb-mouth fb-m-o" cx="100" cy="118" rx="4" ry="4.8"/>
-        <path class="fb-mouth fb-m-wobble" d="M92 118.5c2.6-3 5.2-3 8 0s5.4 3 8 0"/>
-      </g>
-      <g class="fb-belly">
-        <rect class="fb-window" x="80" y="146" width="40" height="22" rx="7"/>
-        <rect class="fb-bar b1" x="85" y="150.5" width="8" height="13" rx="2.6"/>
-        <rect class="fb-bar b2" x="96" y="150.5" width="8" height="13" rx="2.6"/>
-        <rect class="fb-bar b3" x="107" y="150.5" width="8" height="13" rx="2.6"/>
-      </g>
-      <g class="fb-scarf">
-        <path class="fb-scarf-band" d="M48.5 125c22 7.5 81 7.5 103 0l.6 13.5c-22 7.6-82 7.6-104.2 0z"/>
-        <path class="fb-knit" d="M63 130.5v6.5M75 132v6.5M87 133v6.5M99 133.3v6.5M111 133v6.5M123 132v6.5M135 130.5v6.5"/>
-        <g class="fb-scarf-tail">
-          <path class="fb-scarf-band" d="M126 134c4.6 9.4 3.2 19.6 8 29.6l-11.4 2.6c-3.8-10.2-2-20.4-7-28.6z"/>
-          <path class="fb-knit" d="M124 166.4l-.4 5.4M128 165.6l.2 5.4M132 164.6l.7 5.2"/>
-        </g>
-      </g>
-      <g class="fb-sparks">
-        <path class="k1" d="M36 62l2.4 6.2 6.2 2.4-6.2 2.4L36 79.2l-2.4-6.2-6.2-2.4 6.2-2.4z"/>
-        <path class="k2" d="M165 44l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/>
-        <path class="k3" d="M174 96l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z"/>
-      </g>
-      <g class="fb-think"><circle cx="147" cy="52" r="3.4"/><circle cx="158" cy="40" r="4.6"/><circle cx="172" cy="26" r="6.2"/></g>
-      <g class="fb-zzz"><path class="z1" d="M140 52h9l-9 9h9"/><path class="z2" d="M154 36h7.4l-7.4 7.4h7.4"/><path class="z3" d="M166 21h6l-6 6h6"/></g>
-      <path class="fb-sweat" d="M143 72c-3.4 5-4.4 7.8-2.2 10s6 0 5.6-3.4c-.3-2.2-1.6-4.4-3.4-6.6z"/>
-      <path class="fb-heart" d="M60 44c-3-5-11-4-11 2 0 5 7 9 11 12 4-3 11-7 11-12 0-6-8-7-11-2z"/>
-    </g>
-  </g>
-</svg>`;
+// Flash is the image supplied for the project, used exactly as it is: a
+// head-and-shoulders badge in the corner, and the full figure where there's
+// room. Only the picture as a whole moves (a gentle float, a hop, a tilt);
+// the character itself is never redrawn.
+const FULL = '<img class="fb-full" src="/flash/flash-full.webp" alt="" width="360" height="520" decoding="async" draggable="false">';
+const HEAD = '<span class="fb-badge"><img class="fb-head" src="/flash/flash-head.webp" alt="" width="256" height="256" decoding="async" draggable="false"><span class="fb-charge-dot"></span></span>';
+const THINKING = '<span class="fb-thinking" aria-hidden="true"><i></i><i></i><i></i></span>';
 
-// The ink filter gives every line a hand-drawn wobble that "boils" a few
-// times a second, like a pencil animation, and a cream sticker edge so Flash
-// reads on dark and light pages alike. It is defined once for the page.
+// A pencil wobble for the hand-drawn tour marks and background doodles.
 let defsReady = false;
 function ensureDefs() {
   if (defsReady) return;
   defsReady = true;
   const holder = document.createElement("div");
   holder.innerHTML = `<svg class="fb-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    <filter id="fb-ink" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="noise">
-        <animate attributeName="seed" values="3;8;13" dur="0.45s" calcMode="discrete" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
-      <feMorphology in="wobble" operator="dilate" radius="4.5" result="fat"/>
-      <feFlood flood-color="#fff8ec" result="paper"/>
-      <feComposite in="paper" in2="fat" operator="in" result="sticker"/>
-      <feMerge><feMergeNode in="sticker"/><feMergeNode in="wobble"/></feMerge>
-    </filter>
     <filter id="fb-sketch" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="noise">
         <animate attributeName="seed" values="4;9;14" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
@@ -137,23 +57,18 @@ function ensureDefs() {
   motionQuery.addEventListener("change", sync);
 }
 
-const doodles = new Set();
-
-class Doodle {
+class Mascot {
   constructor(host, { big = false } = {}) {
     ensureDefs();
     this.el = document.createElement("span");
     this.el.className = big ? "fb-char fb-char--big" : "fb-char";
     this.el.dataset.pose = "idle";
     this.el.dataset.charge = "resting";
-    this.el.innerHTML = FIGURE;
-    this.svg = this.el.querySelector("svg");
+    this.el.innerHTML = `<span class="fb-move">${big ? FULL : HEAD + FULL}</span>${THINKING}`;
+    this.box = this.el.querySelector(".fb-move");
     host.appendChild(this.el);
     this.base = "idle";
     this.timer = 0;
-    this.lockedLook = false;
-    doodles.add(this);
-    this.blinkLater();
   }
 
   get current() { return this.el.dataset.pose; }
@@ -172,76 +87,7 @@ class Doodle {
 
   set charge(v) { this.el.dataset.charge = v; }
   set mood(v) { this.el.dataset.mood = v; }
-
-  blinkLater() {
-    setTimeout(() => {
-      const open = !["happy", "tickle", "sleep"].includes(this.current);
-      if (open && !document.hidden) {
-        this.blink();
-        if (Math.random() < 0.22) setTimeout(() => this.blink(), 260);
-      }
-      this.blinkLater();
-    }, 2200 + Math.random() * 4200);
-  }
-
-  blink() {
-    this.el.classList.add("is-blink");
-    setTimeout(() => this.el.classList.remove("is-blink"), 130);
-  }
-
-  lookAt(x, y) {
-    const r = this.svg.getBoundingClientRect();
-    if (!r.width) return;
-    const dx = x - (r.left + r.width / 2);
-    const dy = y - (r.top + r.height * 0.45);
-    const d = Math.hypot(dx, dy) || 1;
-    const k = Math.min(1, d / 220) * 4;
-    this.el.style.setProperty("--lx", ((dx / d) * k).toFixed(2));
-    this.el.style.setProperty("--ly", ((dy / d) * k * 0.8).toFixed(2));
-  }
-
-  // Aim the nearer arm at a point on screen, or rest both arms with null.
-  point(x, y) {
-    if (x === null || x === undefined) {
-      delete this.el.dataset.point;
-      this.lockedLook = false;
-      return;
-    }
-    const r = this.svg.getBoundingClientRect();
-    const s = r.width / 200;
-    const angle = (ux, uy) => (Math.atan2(y - (r.top + uy * s), x - (r.left + ux * s)) * 180) / Math.PI;
-    const right = angle(145, 139);
-    const useLeft = Math.cos((right * Math.PI) / 180) < -0.25;
-    let rot = useLeft ? angle(55, 139) - 126.5 : right - 53.5;
-    rot = ((rot + 540) % 360) - 180;
-    this.el.dataset.point = useLeft ? "l" : "r";
-    this.el.style.setProperty("--point", `${rot.toFixed(1)}deg`);
-    this.lockedLook = true;
-    this.lookAt(x, y);
-  }
-
-  hand() {
-    const side = this.el.dataset.point === "l" ? ".fb-arm-l" : ".fb-arm-r";
-    const b = this.el.querySelector(`${side} .fb-hand`).getBoundingClientRect();
-    return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
-  }
 }
-
-// One pointer listener keeps every Flash on the page watching the cursor.
-let lookFrame = 0;
-let pointerX = 0;
-let pointerY = 0;
-function followPointer(e) {
-  pointerX = e.clientX;
-  pointerY = e.clientY;
-  if (lookFrame) return;
-  lookFrame = requestAnimationFrame(() => {
-    lookFrame = 0;
-    for (const d of doodles) if (!d.lockedLook) d.lookAt(pointerX, pointerY);
-  });
-}
-window.addEventListener("pointermove", followPointer, { passive: true });
-window.addEventListener("pointerdown", followPointer, { passive: true });
 
 // ------------------------------------------------------------------ reading the market
 
@@ -505,6 +351,7 @@ export function mountFlash({ page }) {
   dock.innerHTML = `
     <section class="fb-card" id="fb-card" role="dialog" aria-modal="false" aria-labelledby="fb-card-title" hidden>
       <header class="fb-card-head">
+        <img class="fb-card-face" src="/flash/flash-head.webp" alt="" width="40" height="40">
         <div>
           <h2 id="fb-card-title">Flash<svg class="fb-squiggle" viewBox="0 0 64 10" aria-hidden="true"><path d="M2 6c6-5 10 3 16-1s10 3 16-1 10 3 16-1 8 1 12 0"/></svg></h2>
           <p class="fb-status"><span class="fb-dot" aria-hidden="true"></span><span class="fb-status-text">Waiting for the market data</span></p>
@@ -535,11 +382,11 @@ export function mountFlash({ page }) {
   const actions = bubble.querySelector(".fb-actions");
   const count = bubble.querySelector(".fb-count");
   const buddyBtn = dock.querySelector(".fb-buddy");
-  const buddy = new Doodle(buddyBtn);
+  const buddy = new Mascot(buddyBtn);
 
   // --- the big Flash in the intro's "Meet Flash" section
   const stage = document.querySelector("[data-flash-stage]");
-  const big = stage ? new Doodle(stage, { big: true }) : null;
+  const big = stage ? new Mascot(stage, { big: true }) : null;
   const meetLine = document.getElementById("meet-line");
 
   const all = () => [buddy, big].filter(Boolean);
@@ -849,10 +696,7 @@ export function mountFlash({ page }) {
     }
     actions.replaceChildren(...buttons);
     talk(buddy, speak(say, [step.text]));
-    if (step.self) {
-      buddy.point(null);
-      buddy.pose("wave", 2400);
-    }
+    if (step.self) buddy.pose("wave", 2400);
 
     // Bring the step into view, above the bubble on a phone.
     if (!step.self) {
@@ -907,13 +751,8 @@ export function mountFlash({ page }) {
       tour.head.setAttribute("d", "");
       return;
     }
-    // Flash points with an arm, and an inked arrow runs from the bubble.
-    const b = buddy.svg.getBoundingClientRect();
-    const centre = { x: b.left + b.width / 2, y: b.top + b.height * 0.5 };
+    // An inked arrow runs from the bubble to the step.
     const ringBox = { left: box.left - 6, top: box.top - 6, right: box.right + 6, bottom: box.bottom + 6 };
-    const aim = nearestOnRect(centre.x, centre.y, ringBox);
-    buddy.point(aim.x, aim.y);
-    if (buddy.current !== "talk" && buddy.current !== "point") buddy.pose("point");
     const bb = bubble.getBoundingClientRect();
     const mid = { x: (ringBox.left + ringBox.right) / 2, y: (ringBox.top + ringBox.bottom) / 2 };
     const from = nearestOnRect(mid.x, mid.y, { left: bb.left + 24, top: bb.top, right: bb.right - 24, bottom: bb.bottom });
@@ -962,7 +801,6 @@ export function mountFlash({ page }) {
     bubble.removeAttribute("aria-modal");
     bubble.removeAttribute("aria-label");
     setSide("right");
-    buddy.point(null);
     buddy.pose(buddy.base);
     hideBubble();
     memory.toured[page] = true;
@@ -1040,10 +878,10 @@ export function mountFlash({ page }) {
   // --- the big Flash on the intro page
   if (big && stage) {
     const pokes = [
-      () => ["wave", 1800, "Hello there. Mind the scarf, it's new."],
+      () => ["wave", 1800, "Hello there. I'm quick, but I'll keep it slow for you."],
       () => ["tickle", 1500, "Ha, that tickles. Right, back to the numbers."],
       () => ["happy", 1500, `${priceLine(ctx.latest)} ${CHARGE_LINE[chargeOf(ctx.day)]}`],
-      () => ["surprised", 1200, "Careful now, I'm carrying tea."],
+      () => ["surprised", 1200, "Careful now, I've a phone full of prices."],
     ];
     let poke = 0;
     const meetSay = (text) => (meetLine ? talk(big, speak(meetLine, [text])) : Promise.resolve());
